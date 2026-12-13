@@ -1,12 +1,25 @@
-import os, shutil
-SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),"02-config-excuse.txt")
+"""Funniest one-line excuse for a 400-line config."""
+import os
+
+LINE = (
+    "I added 400 lines of config so Hello World could survive an audit, "
+    "three environments, and one manager asking if it scales."
+)
+OUTPUT_DIR = "/output"
+OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
+
+
+def write_entry():
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+    return OUTPUT_FILE
+
+
 def main():
-    out="/output/entry.txt"
-    try:
-        os.makedirs("/output",exist_ok=True)
-    except OSError:
-        out=os.path.join("output","entry.txt"); os.makedirs("output",exist_ok=True)
-    shutil.copyfile(SRC,out)
-    print(out)
-if __name__=="__main__":
+    # v2: one line, exactly as the bounty asks.
+    print(write_entry())
+
+
+if __name__ == "__main__":
     main()
