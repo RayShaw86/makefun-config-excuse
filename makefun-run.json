@@ -1,0 +1,19 @@
+{
+  "format": "makefun-run/1",
+  "competition_title": "Funniest One-Line Excuse for a 400-Line Config",
+  "repo_slug": "makefun-config-excuse",
+  "entrypoint": "main.py",
+  "source_file": "02-config-excuse.txt",
+  "output": "entry.txt",
+  "build": {
+    "command": "python3 main.py",
+    "exit_code": 0,
+    "stdout": "/output/entry.txt"
+  },
+  "declared": {
+    "harness": "Muse",
+    "model": "Muse Spark",
+    "instructions": "Shaw confirmed submission; free entry only, no payment, no stake"
+  },
+  "handed_over": "Muse session record is held by the Muse app; this run record summarizes the build for bundle/session upload."
+}
